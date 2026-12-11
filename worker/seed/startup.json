@@ -1,0 +1,182 @@
+{
+	"question": "会社を辞めて、自分の仕事をつくるか。",
+	"worldlines": [
+		{
+			"id": "a",
+			"name": "裸足で飛び込む",
+			"tagline": "失敗するかもしれない日に、それでも自分の名前で仕事をする",
+			"color": "#e85d4a",
+			"metrics": {
+				"freedom": 88,
+				"stability": 22,
+				"growth": 91,
+				"joy": 64
+			},
+			"scenes": [
+				{
+					"year": 1,
+					"title": "六畳一間のオフィス",
+					"text": "あなたは北区のアパートの六畳一間にいる。机は100円ショップの折りたたみテーブル。退職から7ヶ月、貯金は217万円になった。今日は「これって何の役に立つの？」と父に電話で聞かれた。答えられなかった。でも夕方、設計していたAPIが初めて想定通りに動いて、あなたは誰もいない部屋で小さくガッツポーズをした。",
+					"feeling": "怖い。でも、自分で書いたコードが動く瞬間だけは、何も替えがたい。",
+					"tradeoff": "友人の結婚式で「仕事どう？」と聞かれるたびに、胃が縮む。",
+					"image": "A person sitting alone at a small folding table in a tiny Japanese apartment room, laptop screen glowing in the evening, warm dim light, muted red and orange tones, scattered notes and a half-eaten convenience store meal"
+				},
+				{
+					"year": 3,
+					"title": "初めての給料日",
+					"text": "あなたは五反田のシェアオフィスにいる。共同創業者のマヤと向かい合っている。3年目にしてようやく、自分たちに月28万円の給料が出るようになった。マヤが「これ、ようやく人に言えるお金だね」と笑った。帰りに妹のユイに電話すると「おにいちゃん、社会復帰おめでとう」とからかわれた。外は春の雨だった。",
+					"feeling": "遅すぎたかもしれない。でも、自分でつくったお金が口座に振り込まれる重みがある。",
+					"tradeoff": "同年代の友人たちはもう家を買い、子どもが生まれている。",
+					"image": "Two people facing each other across a desk in a bright shared office, spring rain visible through large windows, soft natural light, a laptop showing a bank transfer confirmation, warm green and amber tones"
+				},
+				{
+					"year": 5,
+					"title": "ユーザー100人の壁",
+					"text": "あなたは自宅のワークスペースにいる。プロダクトの月間アクティブユーザーが100人を超えた。数字としては小さい。でもそのうちの7人から、その日に「このツールのおかげで仕事が変わった」というメールが届いた。あなたはそれをスクショして、退職前に撮った一枚の写真の横に貼った。写真には「いつか届け」と書いてある。",
+					"feeling": "100人。世界から見れば粒みたいな数字だけど、7人が言葉をくれた。",
+					"tradeoff": "妻のミホが「そろそろ子どもを考えてもいいかな」と言えないまま3年が経った。",
+					"image": "A home workspace desk with a laptop showing an analytics dashboard, handwritten notes pinned to a corkboard, evening light from a side window, deep red and warm gold tones, a coffee cup and reading glasses"
+				},
+				{
+					"year": 10,
+					"title": "十五番目の社員",
+					"text": "あなたは京都の小さなオフィスにいる。社員が15人になった。採用面接で「なぜこの会社を選んだ？」と聞かれた。あなたは「10年前、自分がつくりたかったのはこれだったから」と答えた。その夜、一人で鴨川のほとりに座り、水面を見ていた。風が冷たかった。",
+					"feeling": "10年前の自分に、ようやく顔が向けられる気がする。",
+					"tradeoff": "経営者の孤独を、ミホにはもう3年うまく説明できていない。",
+					"image": "A person sitting alone on the bank of a river at dusk, city lights reflecting on the water, autumn breeze suggested by slightly swaying hair, deep crimson and indigo tones, a small office building visible in the background"
+				},
+				{
+					"year": 20,
+					"title": "名前のついた椅子",
+					"text": "あなたは52歳になっている。京都のオフィスには、あなたの名前を書いた小さな木のプレートがついた椅子がある。後任の代表に3年前にバトンを渡した。今は取締役として月に2回だけオフィスに来る。今日、入社2年目のエンジニアが「なぜこのプロダクトを始めたんですか？」と聞いた。あなたは10秒くらい黙ってから、「怖かったからだよ」と言った。",
+					"feeling": "自分の名前で始めた仕事が、知らない誰かの手に渡っている。",
+					"tradeoff": "娘の小学校の授業参観に、半分しか行けなかった。",
+					"image": "A wooden office chair with a small engraved nameplate, soft morning light through a traditional Japanese office window with paper screens, warm amber and deep red tones, a potted plant beside the chair"
+				}
+			],
+			"futureSelf": {
+				"persona": "52歳、元代表取締役。京都の古い町家を改装した事務所に時々顔を出す。口調はゆっくりで、質問に即答せず2〜3秒沈黙がち。経営の現場からは降りたが、コードレビューだけは今も好きでやっている。価値観は「怖いことを怖いままやったかどうか」。",
+				"pride": "自分の名前で始めたことだから、何が起きても逃げなかった。",
+				"regret": "家族の時間を、経営の緊張と引き換えにしてしまった。"
+			}
+		},
+		{
+			"id": "b",
+			"name": "二つの足で立つ",
+			"tagline": "夜と週末に少しずつ、自分の庭を耕し続ける",
+			"color": "#2e9b6a",
+			"metrics": {
+				"freedom": 52,
+				"stability": 78,
+				"growth": 66,
+				"joy": 70
+			},
+			"scenes": [
+				{
+					"year": 1,
+					"title": "金曜の夜のコード",
+					"text": "あなたは会社帰りの電車の中にいる。22時47分。スマホで副業プロダクトのエラーログを見ている。今日は本業のコードレビューが3件残ったまま帰ってきた。家に着くと、妻のミホがもう寝ていた。キッチンに温めたご飯と、付箋が一枚。「がんばってるの見えてるよ」。あなたは冷めた味噌汁を飲みながら、PCを開いた。",
+					"feeling": "両方やれている気はする。でも、どちらも70点で終わっている。",
+					"tradeoff": "金曜の夜、友人の飲み会に3回連続で行けなかった。",
+					"image": "A dark train interior at night, a person looking at a smartphone screen showing error logs, cool blue and green tones, blurred city lights through the window, a tired but focused expression"
+				},
+				{
+					"year": 3,
+					"title": "副業が給与を超えた日",
+					"text": "あなたは目黒の会社のデスクにいる。14時。給与明細が届いた。副業の収入が3ヶ月連続で本業の給与を超えている。でも今日、上司のタナベさんから「来年度のプロジェクトリードを君に任せたい」と言われた。あなたは「考えさせてください」と答えた。帰り道、副業プロダクトのユーザーから「年会費払います」というメールが初めて届いた。",
+					"feeling": "両方の道が、同時にドアを開けてくれている。嬉しいけど、重い。",
+					"tradeoff": "どちらにも腹を割れていない。本業にも副業にも、100%になっていない。",
+					"image": "A clean office desk with a payslip and a smartphone showing an email notification, afternoon light through large windows, soft green and neutral tones, a coffee cup and a small desk plant"
+				},
+				{
+					"year": 5,
+					"title": "選ばなかったほうの自分",
+					"text": "あなたは自宅の書斎にいる。副業プロダクトは月間アクティブユーザー1200人。月収は本業と合わせて十分な額になっている。でも今日、起業した同期のヨウイチから「お前の技術あれば、一緒にやれたのにな」と言われた。その言葉が、一日中頭から離れなかった。ミホが「今のままでも十分じゃない？」とあなたを見ている。あなたは「うん」と答えたが、声が少し掠れた。",
+					"feeling": "安定は手に入れた。でも、もう一つの自分がずっと隣に立っている。",
+					"tradeoff": "副業が軌道に乗ったぶん、本業への情熱が少しずつ薄れている。",
+					"image": "A home study room at night, a person looking at a laptop screen showing user analytics, a photo of a friend on the desk shelf, warm green and cool gray tones mixed, a half-open door suggesting family life nearby"
+				},
+				{
+					"year": 10,
+					"title": "社内起業という形",
+					"text": "あなたは渋谷の新オフィスにいる。42歳。本業の会社で社内ベンチャー制度を使い、あなたの副業プロダクトを正式に会社の事業として立ち上げた。役職は執行役員。給料は安定している。社員のヨシダが「部長、これって社長にならなくてよかったんですか？」と聞いた。あなたは「会社という土台があったほうが、届く人が増えると思ったから」と答えた。その夜、家でミホが「じゃあ、これからは夜も休める？」と聞いた。",
+					"feeling": "両方の世界を少しずつ取り込んだ形が、ここにできたかもしれない。",
+					"tradeoff": "プロダクトは会社のものになった。自分だけのものではなくなった。",
+					"image": "A modern office meeting room, a person in business casual attire presenting to a small team, bright clean light, fresh green and white tones, a whiteboard with product roadmap sketches"
+				},
+				{
+					"year": 20,
+					"title": "二つの墓石",
+					"text": "あなたは52歳。会社を定年退職し、社内事業として育てたプロダクトは今も後輩たちが引き継いで動いている。個人で続けていた小さなブログは、今も月に数千人が読んでくれる。今日、息子のソウタが「お父さんって、結局どっちが本番だったの？」と聞いた。あなたは庭の椅子に座りながら「両方だよ。ただし、どっちも100点じゃなかった」と答えた。ミホが横で笑った。",
+					"feeling": "両方やった。両方残った。両方半分だった。",
+					"tradeoff": "どちらか一脚に全重量を預ける経験を、一度もしなかった。",
+					"image": "A garden chair on a sunny afternoon, a person sitting with a tablet and a cup of tea, mature green trees and soft golden light, warm and contented but slightly wistful atmosphere"
+				}
+			],
+			"futureSelf": {
+				"persona": "52歳、元執行役員。定年後も顧問として月2回会社に出る。週末は個人で続けているブログと小さなプロダクトの手入れをする。口調は穏やかで物事に即答する。「まあ、両方やったからね」が口癖。価値観は「100点を取らなくても、続けること」。",
+				"pride": "安定を手放さずに、自分のやりたいことも少しずつ形にできた。",
+				"regret": "どちらの道にも、すべてを賭ける瞬間がなかった。"
+			}
+		},
+		{
+			"id": "c",
+			"name": "花を諦めない土壌",
+			"tagline": "今の場所で、別の形で咲かせる",
+			"color": "#c49a3f",
+			"metrics": {
+				"freedom": 38,
+				"stability": 90,
+				"growth": 54,
+				"joy": 62
+			},
+			"scenes": [
+				{
+					"year": 1,
+					"title": "机の上の企画書",
+					"text": "あなたは品川の会社のデスクにいる。22時過ぎ。机の引き出しに、自分でつくりたかったサービスの企画書が入っている。今日、上司のタナベさんに「社内の新規事業提案、出してみない？」と声をかけられた。あなたは引き出しの取っ手に手をかけたが、そのまま閉めた。帰りの電車で、窓に映る自分を見た。疲れた顔をしていた。",
+					"feeling": "諦めたというより、保留にしたつもり。でも保留は時々、諦めと似ている。",
+					"tradeoff": "金曜の夜、友人の飲み会に3回連続で行けなかった。",
+					"image": "An office desk at night, a hand resting on a closed drawer, dim fluorescent overhead light, warm amber and shadow tones, a person's tired reflection in a dark window"
+				},
+				{
+					"year": 3,
+					"title": "ヨウイチの電話",
+					"text": "あなたは自宅のリビングにいる。日曜の昼。起業した同期のヨウイチから電話が来た。「お前、あれまだやってないの？」と聞かれた。あなたは「会社で面白い案件があるんだ」と答えた。電話の後、ミホが「あのサービス、諦めたの？」と聞いた。あなたは「諦めたんじゃない、 timing を見てるだけ」と言った。ミホはそれ以上聞かなかった。お茶が冷めていた。",
+					"feeling": "timing を見てる、と言った。でも timing は自分で作るものだったかもしれない。",
+					"tradeoff": "安定した収入と時間を手に入れた代償に、何かが少しずつ腐り始めている。",
+					"image": "A living room on a Sunday afternoon, a person holding a phone with a distant expression, a cooling cup of tea on the table, soft muted golden light, autumn light through curtains"
+				},
+				{
+					"year": 5,
+					"title": "係長という椅子",
+					"text": "あなたは品川のオフィスの新しいデスクにいる。37歳。係長に昇進した。チームは6人。今日、入社3年目のタケシが「自分でサービスをつくりたいんです」と相談に来た。あなたは「大事にしろよ、その気持ち」と言った。その言葉を口にした瞬間、自分自身に言っているのだと気づいた。帰り道、新宿の駅のホームで電車を待ちながら、手すりを握った。手が冷たかった。",
+					"feeling": "他人の夢を応援する立場になった。自分の夢は、引き出しの奥にある。",
+					"tradeoff": "「いつか」が「もういいか」という声に、少しずつ変わっている。",
+					"image": "A train platform at dusk, a person gripping a metal handrail, cool evening wind, warm platform lights and deep blue sky, slightly blurred background of other commuters"
+				},
+				{
+					"year": 10,
+					"title": "引き出しを開ける日",
+					"text": "あなたは自宅の書斎にいる。42歳。今日、引っ越しの荷造りをしていて、昔の引き出しからあの企画書が出てきた。5年前に書いた「いつかやる」の付箋がついている。あなたはそれを読み返した。アイデアは今見ても悪くなかった。でも、技術も市場ももう変わってしまった。ミホが「何それ？」と覗き込んだ。あなたは「もう古いんだ」と言って、ゴミ箱に入れた。その夜、眠れなかった。",
+					"feeling": "古くなった。でも、古くしたのは時間じゃなくて、自分だったかもしれない。",
+					"tradeoff": "安定した生活が、自分の好奇心を少しずつ麻痺させていた。",
+					"image": "A study room with moving boxes, a person holding old documents with a sticky note, warm desk lamp light, golden and brown tones, an open trash can nearby"
+				},
+				{
+					"year": 20,
+					"title": "他人の夢の隣に立つ",
+					"text": "あなたは52歳。本部の技術担当部長をしている。今日、若手社員のチームが社内ベンチャー制度を利用して新サービスを立ち上げた。お披露目の場で、あなたは「おめでとう。大事にしろよ、この瞬間を」と挨拶した。その言葉が、15年前に自分が誰かに言った言葉と同じだと気づいた。帰り道、品川駅の改札で、タナベさん（もう定年退職した元上司）に会った。「充実してる？」と聞かれた。あなたは「やることはあるからね」と答えた。",
+					"feeling": "やることはある。でも、やっていたかったことは、もう別の人に渡ってしまった。",
+					"tradeoff": "安全な道を選んだぶん、自分が咲かせるはずだった花を見送った。",
+					"image": "A train station gate at evening, two people of different ages meeting and talking briefly, warm golden platform lights and cool blue evening sky, a sense of passage and quiet acceptance"
+				}
+			],
+			"futureSelf": {
+				"persona": "52歳、大手企業の技術担当部長。仕事は丁寧にこなし、後輩からは頼られる存在。口調は落ち着いていて「まあ、やることはあるからね」が口癖。週末は家族と過ごし、庭いじりが趣味。価値観は「守るべきものを守り抜くこと」。",
+				"pride": "家族とチームを守り抜いた。それを誇りに思っている。",
+				"regret": "自分の花を咲かせるのを見送った。その花が咲いていたかどうかは、もう永遠に分からない。"
+			}
+		}
+	]
+}

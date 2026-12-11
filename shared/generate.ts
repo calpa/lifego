@@ -1,0 +1,35 @@
+// 三條世界線同時打三通模型（一次寫三條要一分鐘，分開寫二十秒左右）。任何一條沒回來、或回來的不合契約，整份當沒生成。
+import { RawWorldlineSchema, type ScenarioRequest, type Worldline } from "./contract";
+import { SLOTS, worldlineMessages, type ChatMessage } from "./prompts";
+
+export type Call = (messages: ChatMessage[], signal: AbortSignal, maxTokens: number, temperature: number) => Promise<string>;
+
+export interface Generated {
+  question: string;
+  worldlines: Worldline[];
+}
+
+/** `parse` 由呼叫端提供：Worker 跟產種子的腳本各自把 JSON 剝出來的方式一樣，傳進來是為了不讓這裡碰模型層 */
+export async function generateScenario(
+  request: ScenarioRequest,
+  call: Call,
+  parse: (text: string) => unknown,
+  timeoutMs: number,
+): Promise<Generated | null> {
+  const results = await Promise.all(
+    SLOTS.map(async (slot, index) => {
+      try {
+        const raw = await call(worldlineMessages(request, slot, index === 0), AbortSignal.timeout(timeoutMs), 2400, 0.9);
+        const parsed = RawWorldlineSchema.safeParse(parse(raw));
+        // 模型偶爾不照指定的編號：編號聽我們的，內容留著
+        return parsed.success && parsed.data.id === slot.id ? parsed.data : null;
+      } catch {
+        return null;
+      }
+    }),
+  );
+  if (results.some((result) => result === null)) return null;
+  const lines = results as NonNullable<(typeof results)[number]>[];
+  const question = lines.find((line) => line.question)?.question ?? `${request.decisionTitle}。あなたはどの世界線で生きたいか。`;
+  return { question, worldlines: lines.map(({ question: _question, ...line }) => line) };
+}

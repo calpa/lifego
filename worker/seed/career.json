@@ -1,0 +1,182 @@
+{
+	"question": "安定した今の場所に残るか、外の世界へ踏み出すか——あなたの賭けは、どの世界線で生きたいかで決まる。",
+	"worldlines": [
+		{
+			"id": "a",
+			"name": "灯台を離れる",
+			"tagline": "大手の荒波へ飛び込む",
+			"color": "#2a8cff",
+			"metrics": {
+				"freedom": 38,
+				"stability": 72,
+				"growth": 81,
+				"joy": 55
+			},
+			"scenes": [
+				{
+					"year": 1,
+					"title": "最初の朝",
+					"text": "あなたは品川のオフィスタワー36階のデスクに座っている。モニター3枚、社員証の紐はまだ肌に馴染まない。隣の席の先輩・立川さんが「ここ、最初は息苦しいけど慣れるよ」と笑う。ミーティング予約の通知が午前中だけで7件。窓の外、東京湾が白く光っている。",
+					"feeling": "ここまで来た、という高揚感と、自分が小さく見える感覚が同時にある",
+					"tradeoff": "土曜も返上されることが増え、前の職場の仲間との飲み会に顔が出せなくなった",
+					"image": "A person sitting at a desk with three monitors in a high-rise office, Tokyo Bay visible through floor-to-ceiling windows, morning light reflecting off the water, cool blue tones, corporate atmosphere"
+				},
+				{
+					"year": 3,
+					"title": "夜のタクシー",
+					"text": "あなたはタクシーの後部座席で Slack を叩いている。プロジェクトの本番切り替えまで48時間。運転手が「お疲れ様です」と言う声が遠い。携帯に妻から「今日も遅い？」と短いメッセージ。画面にはコードレビューの通知が23件溜まっている。車窓に首都高の灯りが流れていく。",
+					"feeling": "自分が大きい仕事の一部になった手応えと、家の灯りが見えない申し訳なさ",
+					"tradeoff": "給与は前職の1.5倍になったが、家にいる時間は平日の夜わずか2時間",
+					"image": "A person typing on a laptop in the backseat of a taxi at night, Tokyo expressway lights streaking outside the window, phone showing a message notification, dim interior with screen glow, urban blue and amber tones"
+				},
+				{
+					"year": 5,
+					"title": "推薦状",
+					"text": "あなたはグループのテックリードとして、部下8人のメンバーを抱えている。今日、部下の1人・山下さんから「次のキャリアに行きたい」と相談された。あなたは彼女の話を聞きながら、5年前の自分がこの席に座った朝を思い出す。窓の外、品川のビル群は変わらないが、あなたの見え方は変わった。",
+					"feeling": "人を育てることの重さと、自分もまだ途中だという自覚",
+					"tradeoff": "マネジメントが主な仕事になり、コードを書く時間は週に数時間しかない",
+					"image": "A person listening attentively across a meeting table from a younger colleague in a glass-walled meeting room, afternoon light, soft focus on the listener's face, muted corporate blues and warm skin tones"
+				},
+				{
+					"year": 10,
+					"title": "高校の校門",
+					"text": "あなたは42歳、子どもの高校入学式に出席している。式のあと、校門で家族4人で写真を撮る。妻が「よく来れたね」と言う。子どもは恥ずかしそうに笑う。3年前にあなたが部署を変えてから、土曜は休めるようになった。携帯が震けるが、今日は見ないことにした。桜が一本だけ満開で、風が花びらを散らす。",
+					"feeling": "取り戻した時間の温かさと、十年の重みが胸に沈む",
+					"tradeoff": "役職はテックリードのまま、同期の何人かはさらに上に進んだ",
+					"image": "A family of four posing in front of a high school gate with cherry blossoms, one person holding a phone face-down, warm spring afternoon light, soft pink and golden tones, emotional depth"
+				},
+				{
+					"year": 20,
+					"title": "送る側",
+					"text": "あなたは52歳、品川のオフィスを定年まで3年に残している。今日、後輩の佐々木さんが転職の報告に来た。あなたは「おめでとう」と言い、自分の名刺を渡した。窓の外、東京湾は変わらず光っている。あなたは今でもこの窓が好きだ。立川さんは5年前に定年で離れたが、今もたまに釣りの写真がチャットに来る。",
+					"feeling": "見送る側になった静かな達成感と、自分の灯台を見つめ直す気持ち",
+					"tradeoff": "この会社でしか見えない景色があった一方で、外の世界は想像のまま終わった部分もある",
+					"image": "An older person handing a business card to a younger colleague in a high-rise office, Tokyo Bay glowing through the window in late afternoon, warm golden light mixed with cool blue, a sense of passage and quiet pride"
+				}
+			],
+			"futureSelf": {
+				"persona": "52歳。大手IT企業のテックリード。落ち着いた口調で、事実を淡々と話す。週末は釣りと家族ドライブ。休日の朝はゆっくりコーヒーを淹れる。「大きい組織にいると、自分の力で変えられる範囲と変えられない範囲が見えてくる。それは諦めじゃなくて、大人になるってことだと思う」",
+				"pride": "大きなプラットフォームを支える一員として、数百万のユーザーに使われるものを作ったこと",
+				"regret": "子どもが小さかった5年間、家にいる時間が少なすぎた。その時間は給料では取り戻せない"
+			}
+		},
+		{
+			"id": "b",
+			"name": "灯台を磨く",
+			"tagline": "今の場所で専門を深める",
+			"color": "#e8a83c",
+			"metrics": {
+				"freedom": 55,
+				"stability": 88,
+				"growth": 62,
+				"joy": 68
+			},
+			"scenes": [
+				{
+					"year": 1,
+					"title": "書斎の灯り",
+					"text": "あなたは自宅の書斎で、社内のレガシーシステムのリファクタリング計画を書いている。午後9時。家族は隣の部屋でテレビを見ている。今の会社に残ることを決めてから1年、目立つ変化はないが、コードベースの隅々まで見えるようになった。猫が膝に乗る。キーボードを叩く音だけが部屋に響く。",
+					"feeling": "静かな手応えと、これでよかったのかという小さな問いが波のように来る",
+					"tradeoff": "給料は横ばいで、同期の何人かは外で昇給したという話が耳に入る",
+					"image": "A person working at a desk in a home study at night, a cat on their lap, warm desk lamp light, code on the screen, family visible through a slightly open door, cozy amber and warm tones"
+				},
+				{
+					"year": 3,
+					"title": "技術カンファレンス",
+					"text": "あなたは社内の技術カンファレンスで登壇している。タイトルは「レガシーを生かす」。聴衆は50人ほど。あなたは3年かけて書き直したシステムの設計思想を話す。最前列の若手エンジニア・新田さんが熱心にメモを取っている。終わったあと、同僚の渡辺さんが「うちの部署でも話してみない？」と声をかけてくれる。",
+					"feeling": "自分の言葉が誰かに届く喜びと、これが社内だけでいいのかという迷い",
+					"tradeoff": "社外での知名度は低く、ヘッドハンティングの声は途絶えた",
+					"image": "A person presenting at a small corporate tech conference, slides behind them, audience of about fifty in a modest meeting room, attentive note-taker in the front row, warm fluorescent lighting, amber and muted tones"
+				},
+				{
+					"year": 5,
+					"title": "娘の誕生日",
+					"text": "あなたは37歳、娘の5歳の誕生日に家族でケーキを囲んでいる。平日の夜、18時きっかりに帰宅した。娘がロウソクを吹き消す。妻が「今年もいっぱいいてくれたね」と笑う。あなたは今の会社で「専門スタッフ」の肩書きをもらった。昇進の道からは外れたが、裁量は大きく、定時で帰れる。窓の外、近所の家々の灯りが見える。",
+					"feeling": "この時間が当たり前のようにあることの贅沢さ",
+					"tradeoff": "同期の何人かは役職につき、社内での発言力に差がついた",
+					"image": "A family gathered around a birthday cake with five candles on a dining table, evening light, a child blowing out candles, warm golden glow, intimate domestic scene, soft amber tones"
+				},
+				{
+					"year": 10,
+					"title": "後輩の背中",
+					"text": "あなたは42歳、新入社員のメンターをしている。教えているのは、あなたが10年かけて作った社内フレームワーク。後輩の松本さんが「これ、すごいです。先輩が作ったんですか？」と目を輝かせる。あなたは「まあ、ずっとここにいるからね」と笑う。夕方、松本さんにコードレビューを返しながら、自分の足跡が社内に残っているのを感じる。",
+					"feeling": "自分の仕事が土台になっていることの静かな誇り",
+					"tradeoff": "同じコードベースに10年いることへの閉塞感が、時折、夜に浮かぶ",
+					"image": "A person reviewing code with a younger colleague at adjacent desks, late afternoon light through office windows, mentor pointing at the screen, warm golden and amber tones, a sense of continuity"
+				},
+				{
+					"year": 20,
+					"title": "同じ窓から",
+					"text": "あなたは52歳、今の会社にまだいる。今朝、社内チャットに「長期勤続20年、ありがとうございます」とメッセージが来た。同じ窓からの景色は、ビルが3棟増えただけでほとんど変わらない。あなたは自分の書いたコードが今もシステムの核として動いていることを知っている。娘は大学を卒業し、別の街にいる。妻と二人、朝食を食べながら「定年したらどこに行こうか」と話す。",
+					"feeling": "変わらなかったことの重みと、それが自分の選んだものだったという安らぎ",
+					"tradeoff": "外の世界で自分が何になれたかは、永远にわからない",
+					"image": "An older person looking out an office window in morning light, cityscape with a few new buildings, a long-service recognition message on a phone screen, warm amber and soft golden tones, reflective mood"
+				}
+			],
+			"futureSelf": {
+				"persona": "52歳。中堅IT企業の専門スタッフ。穏やかで、物事を急がない口調。仕事は社内フレームワークの保守と後輩指導。趣味は家庭菜園と映画。「残るっていうのは、地層になることだと思う。自分の書いたものが下にあって、みんながその上に立ってる。目立たないけど、掘れば必ず出てくる」",
+				"pride": "20年かけて社内のシステムと文化を作り上げ、多くの後輩の土台になったこと",
+				"regret": "外の世界で自分の力を試さなかった。娘の成長を見守れたのは嬉しいが、技術者としての自分がもう一段階進化できた可能性がずっと胸の隅にある"
+			}
+		},
+		{
+			"id": "c",
+			"name": "海に出る",
+			"tagline": "独立して自分の船で航海する",
+			"color": "#ff5c7a",
+			"metrics": {
+				"freedom": 92,
+				"stability": 28,
+				"growth": 85,
+				"joy": 70
+			},
+			"scenes": [
+				{
+					"year": 1,
+					"title": "カフェのオフィス",
+					"text": "あなたは33歳、千駄ヶ谷のカフェでノートPCを開いている。独立して8ヶ月。最初の仕事は、知り合いの紹介で来た小さなWebアプリの改修。報酬は前職の月給の3分の1。隣の席でフリーランスのデザイナー・中西さんが「最初はみんなそんなもんよ」と笑う。ラテが冷める。請求書の書き方をGoogleで検索する。",
+					"feeling": "自分で決めて動く自由の高揚と、口座の残高を見るたちはかり不安",
+					"tradeoff": "収入は前職の3分の1に減り、健康保険と年金の手続きに丸3日かかった",
+					"image": "A person working on a laptop at a cafe table, an iced latte beside them, another freelancer chatting nearby, afternoon light through large windows, warm pink and red tones mixed with neutral cafe colors"
+				},
+				{
+					"year": 3,
+					"title": "小さなチーム",
+					"text": "あなたは35歳、渋谷のシェアオフィスで2人のパートナーと向かい合っている。1人はインターンから始まった平岡さん、もう1は元同僚の遠藤さん。3人で受託開発の会社を始めて1年。今月の売上はぎりぎり黒字。あなたは「次は自社サービスに行こうか」と提案する。平岡さんが「やりたいです」と即答する。遠藤さんは「資金、どうする？」と静かに聞く。窓の外、夕暮れの渋谷が騒がしい。",
+					"feeling": "自分の意志で方向を決められることの快感と、責任が重すぎる夜もある",
+					"tradeoff": "平日も休日も境界がなくなり、体調を崩した月があった",
+					"image": "Three people around a small table in a shared office, laptops and notebooks spread out, evening light with Shibuya cityscape visible through the window, warm pink and red sunset tones, energetic atmosphere"
+				},
+				{
+					"year": 5,
+					"title": "初めての黒字",
+					"text": "あなたは37歳、自社サービスの月次MRRが初めて300万円を超えた日、一人でパソコンの前に座って黙って画面を見ている。妻が隣の部屋で寝ている。5年間、何度も諦めかけた。一番つらかったのは2年前、資金繰りで親に借りた200万円のこと。今月、それを全額返済した。画面の数字がぼやえる。キーボードに手を置いたまま、しばらく動けない。",
+					"feeling": "生きている実感と、ここまで連れてきてくれた人たちへの感謝で胸が詰まる",
+					"tradeoff": "親に借りた200万円を返したが、その間の家族旅行は一度もなかった",
+					"image": "A person sitting alone at a desk at night, looking at a laptop screen showing a revenue dashboard, emotional expression, family sleeping in the next room visible through a doorway, warm pink and red monitor glow, intimate and emotional scene"
+				},
+				{
+					"year": 10,
+					"title": "20人の会社",
+					"text": "あなたは42歳、青山の小さなオフィスで20人のチームの朝会に出ている。壁に「Go Bold」と書かれたポスター。あなたは「10年目、ありがとう」と言う。みんなが拍手する。10年前のカフェから、ここまで来た。一番下っだった平岡さんは今、CTOだ。あなたは代表を1年前に彼女に譲り、今は技術顧問。午後、一人で散歩しながら、10年前の千駄ヶ谷のカフェを思い出す。",
+					"feeling": "自分が始めたことが形になったことの喜びと、手放したことの寂しさ",
+					"tradeoff": "代表を譲ったあと、自分の存在意義を見失った時期が半年続いた",
+					"image": "A person standing in front of a team of twenty in a bright office, a poster on the wall reading Go Bold, morning light through large windows, warm pink and coral tones, a sense of achievement and transition"
+				},
+				{
+					"year": 20,
+					"title": "海辺の椅子",
+					"text": "あなたは52歳、鎌倉の海辺の家で仕事をしている。会社は10年前に上場し、今は顧問として月に2日だけ顔を出している。残りの時間は、個人で小さなOSSを書いている。今日、そのOSSのIssueに「あなたのコードに救われました」というコメントがブラジルから来た。あなたは画面を見て、少し笑う。窓の外、波が静かに入ってくる。猫が2匹、日向で寝ている。",
+					"feeling": "自由に生きた20年の重みが、波の音に溶けていくような感覚",
+					"tradeoff": "安定した組織に守られる経験をせずに50代に入り、社会保障の手厚さには不安がある",
+					"image": "An older person working on a laptop at a desk by a window overlooking the sea in Kamakura, two cats sleeping in a sunbeam, a GitHub issue on screen, soft afternoon light, warm pink and red sunset tones over the ocean, peaceful and free"
+				}
+			],
+			"futureSelf": {
+				"persona": "52歳。独立系ソフトウェア開発者。鎌倉在住。会社を上場させたあとは顧問に退き、個人でOSS活動をしている。のんびりした口調だが、芯は強い。海辺の家で猫2匹と暮らす。「外に出たから幸せだった、とは言わない。ただ、自分で選んだっていう感覚が20年ずつあった。それが私にとっては、何より大切だった」",
+				"pride": "ゼロから会社を作り、20人のチームに育て上げ、上場まで辿り着いたこと",
+				"regret": "子どもが小さかった頃、資金繰りで頭がいっぱいだった。家族の時間を、不安と一緒に過ごしてしまった月日がある"
+			}
+		}
+	]
+}

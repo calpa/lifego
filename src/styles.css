@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+@theme {
+  --color-night: #07070f;
+  --color-night-soft: #0e0e1a;
+  --color-ink: #eef0ff;
+  --color-haze: #9aa0c8;
+  --color-dim: #5b5f85;
+  --color-line: #23233a;
+  --font-display: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+  --font-body: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", system-ui, sans-serif;
+}
+
+@layer base {
+  html,
+  body,
+  #app {
+    min-height: 100%;
+  }
+  body {
+    margin: 0;
+    background: var(--color-night);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior: none;
+  }
+  ::selection {
+    background: rgba(120, 140, 255, 0.35);
+  }
+  input,
+  textarea,
+  button {
+    font: inherit;
+    color: inherit;
+  }
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: progress;
+    opacity: 0.6;
+  }
+}
+
+@layer components {
+  /* 星空：固定在整個畫面後面，各頁共用 */
+  .sky {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(60rem 40rem at 15% 110%, rgba(70, 60, 160, 0.35), transparent 60%),
+      radial-gradient(50rem 34rem at 90% -10%, rgba(20, 110, 140, 0.28), transparent 60%),
+      radial-gradient(2px 2px at 12% 22%, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 44% 8%, #cfd6ff, transparent),
+      radial-gradient(1.5px 1.5px at 68% 30%, #fff, transparent),
+      radial-gradient(2px 2px at 84% 64%, #e8ecff, transparent),
+      radial-gradient(1.5px 1.5px at 26% 74%, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 56% 88%, #cfd6ff, transparent),
+      radial-gradient(1px 1px at 8% 52%, #fff, transparent),
+      radial-gradient(1px 1px at 92% 18%, #fff, transparent),
+      var(--color-night);
+  }
+  .display {
+    font-family: var(--font-display);
+    letter-spacing: 0.04em;
+    line-height: 1.35;
+  }
+  .field {
+    width: 100%;
+    border-radius: 0.75rem;
+    border: 1px solid var(--color-line);
+    background: rgba(255, 255, 255, 0.04);
+    padding: 0.7rem 0.9rem;
+    outline: none;
+    transition: border-color 160ms ease, background 160ms ease;
+  }
+  .field:focus {
+    border-color: rgba(150, 165, 255, 0.7);
+    background: rgba(255, 255, 255, 0.07);
+  }
+  .primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(190, 200, 255, 0.5);
+    background: linear-gradient(180deg, rgba(120, 140, 255, 0.35), rgba(90, 70, 200, 0.35));
+    padding: 0.85rem 1.6rem;
+    font-weight: 700;
+    transition: transform 160ms ease, background 160ms ease, box-shadow 160ms ease;
+  }
+  .primary:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 0 2rem rgba(130, 150, 255, 0.35);
+  }
+  .ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    border-radius: 9999px;
+    border: 1px solid var(--color-line);
+    background: rgba(255, 255, 255, 0.03);
+    padding: 0.45rem 0.9rem;
+    font-size: 0.85rem;
+    transition: background 160ms ease, border-color 160ms ease;
+  }
+  .ghost:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(150, 165, 255, 0.5);
+  }
+  .panel {
+    border-radius: 1.25rem;
+    border: 1px solid var(--color-line);
+    background: rgba(14, 14, 26, 0.72);
+    backdrop-filter: blur(14px);
+  }
+  /* 世界線が伸びていく：ホームの読み込み中 */
+  .pulse-line {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    height: 1px;
+    width: 100%;
+    transform-origin: left center;
+    animation: reach 2.4s ease-in-out infinite;
+  }
+  @keyframes reach {
+    0% { transform: scaleX(0); opacity: 0; }
+    35% { opacity: 1; }
+    100% { transform: scaleX(1); opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pulse-line { animation: none; }
+  }
+}
