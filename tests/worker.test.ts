@@ -70,6 +70,30 @@ describe("世界線", () => {
     expect(scenario.worldlines).toHaveLength(3);
   });
 
+  it("模型把某一通的編號跟顏色寫錯：內容照收，編號跟顏色聽我們的，不整份退回", async () => {
+    const seeds = await seedWorldlines();
+    let calls = 0;
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => {
+        const line = { ...(seeds[calls] as Record<string, unknown>) };
+        calls += 1;
+        // 第二通（b）回了一條寫著 a、顏色也亂寫的線
+        if (calls === 2) Object.assign(line, { id: "a", color: "#123456" });
+        return new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify(line) } }] }), { status: 200 });
+      }),
+    );
+    const response = await call("/api/scenarios", body, { ZAI_API_KEY: "test-key" });
+    const scenario = (await response.json()) as { fallback: boolean; worldlines: Array<{ id: string; color: string; name: string }> };
+    expect(scenario.fallback).toBe(false);
+    expect(scenario.worldlines.map((worldline) => [worldline.id, worldline.color])).toEqual([
+      ["a", "#2a8cff"],
+      ["b", "#e8a83c"],
+      ["c", "#ff5c7a"],
+    ]);
+    expect(scenario.worldlines[1]!.name).toBe((seeds[1] as { name: string }).name);
+  });
+
   it("自己寫的決定沒有預先生好的：模型沒回就老實說畫不出來（503），不拿別的決定冒充", async () => {
     const own = { ...body, decisionId: "custom", decisionTitle: "このまま東京にいるか、地元に戻るか" };
     expect((await call("/api/scenarios", own, {})).status).toBe(503);

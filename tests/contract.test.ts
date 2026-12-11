@@ -34,10 +34,13 @@ describe("契約", () => {
     const parsed = RawWorldlineSchema.safeParse(raw);
     expect(parsed.success).toBe(true);
     if (parsed.success) {
-      expect(parsed.data.color).toBe("#abcdef");
+      // 顏色的最後說法在 Worker（按分工給），這裡只管收不收
+      expect(parsed.data.color).toBe("#ABCDEF");
       expect(parsed.data.scenes[0]!.image).toBe("");
     }
-    expect(RawWorldlineSchema.safeParse({ ...raw, id: "d" }).success).toBe(false);
+    // 編號模型寫錯也收：最後是 Worker 按分工決定的；顏色不是十六進位就不收
+    expect(RawWorldlineSchema.safeParse({ ...raw, id: "d" }).success).toBe(true);
+    expect(RawWorldlineSchema.safeParse({ ...raw, color: "red" }).success).toBe(false);
     expect(RawWorldlineSchema.safeParse({ ...raw, scenes: raw.scenes.slice(0, 4) }).success).toBe(false);
   });
 

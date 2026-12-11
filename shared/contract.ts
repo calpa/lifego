@@ -58,14 +58,15 @@ export const ScenarioSchema = z.object({
 export type Scenario = z.infer<typeof ScenarioSchema>;
 
 /**
- * 模型一次只寫一條世界線（三條同時打三通，快很多）。編號由 Worker 指定，模型照著寫。
+ * 模型一次只寫一條世界線（三條同時打三通，快很多）。
+ * 編號跟顏色最後都由 Worker 按這一通的分工決定：模型寫錯、沒寫，內容照收。
  * 開場的那一句只要一條線附就好（Worker 取第一個有附的）。
  */
 export const RawWorldlineSchema = z.object({
-  id: z.enum(["a", "b", "c"]),
+  id: z.string().max(8).optional(),
   name: text(40),
   tagline: text(90),
-  color: z.string().regex(/^#[0-9a-fA-F]{6}$/).transform((value) => value.toLowerCase()),
+  color: z.string().regex(/^#[0-9a-fA-F]{6}$/).optional(),
   metrics: z.object({ freedom: score, stability: score, growth: score, joy: score }),
   scenes: z.array(SceneSchema).length(5),
   futureSelf: z.object({
