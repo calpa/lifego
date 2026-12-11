@@ -132,7 +132,19 @@
     35% { opacity: 1; }
     100% { transform: scaleX(1); opacity: 0; }
   }
+  /* 場面の画面が開くとき：少しだけ浮き上がる */
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(18px) scale(0.98); }
+    to { opacity: 1; transform: none; }
+  }
+  .rise { animation: rise 280ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  @keyframes veil {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  .veil { animation: veil 220ms ease-out both; }
   @media (prefers-reduced-motion: reduce) {
     .pulse-line { animation: none; }
+    .rise, .veil { animation: none; }
   }
 }

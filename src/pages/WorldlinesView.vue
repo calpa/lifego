@@ -96,8 +96,8 @@ function art(color: string): Record<string, string> {
       </aside>
     </div>
 
-    <div v-if="scene && worldline" class="fixed inset-0 z-20 flex items-end justify-center bg-[rgba(4,4,10,0.78)] p-3 backdrop-blur-sm sm:items-center" role="dialog" aria-modal="true" aria-label="その日の場面" data-testid="scene-dialog" @click.self="scene = null">
-      <article class="panel max-h-[88vh] w-full max-w-[34rem] overflow-auto">
+    <div v-if="scene && worldline" class="veil fixed inset-0 z-20 flex items-end justify-center bg-[rgba(4,4,10,0.78)] p-3 backdrop-blur-sm sm:items-center" role="dialog" aria-modal="true" aria-label="その日の場面" data-testid="scene-dialog" @click.self="scene = null">
+      <article class="panel rise max-h-[88vh] w-full max-w-[34rem] overflow-auto">
         <div class="relative h-44" :style="art(worldline.color)">
           <span class="num absolute left-4 top-4 rounded-full bg-[rgba(7,7,15,0.7)] px-3 py-1 text-[0.8rem] font-bold" :style="{ color: worldline.color }">{{ scene.year }}年後</span>
           <button type="button" class="ghost absolute right-3 top-3" aria-label="閉じる" data-testid="scene-close" @click="scene = null">✕</button>

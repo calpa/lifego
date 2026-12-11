@@ -37,6 +37,8 @@ interface Node {
   index: number;
   yearLabel: HTMLDivElement;
   hovered: boolean;
+  /** 這一條線有沒有被選中：1 是亮著，0.22 是因為別條被選而變淡 */
+  dim: number;
 }
 interface Line {
   tube: THREE.Mesh<THREE.TubeGeometry, THREE.MeshBasicMaterial>;
@@ -49,6 +51,10 @@ const scene = new THREE.Scene();
 const bundle = new THREE.Group();
 scene.add(bundle);
 const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+/** 世界線什麼時候開始伸出來；0 表示已經伸完 */
+let entranceStarted = 0;
+const easeOut = (t: number): number => 1 - (1 - t) ** 3;
+
 /** 一開始就站在看得到整張圖的位置：每一幀只微調 x、y，z 不動 */
 camera.position.set(END_X * 0.5 + 0.5, 0.2, 16);
 const nodes: Node[] = [];
@@ -146,7 +152,7 @@ function build(texture: THREE.Texture): void {
       glow.scale.setScalar(0.85);
       glow.userData = { worldline: worldline.id, index };
       bundle.add(mesh, glow);
-      nodes.push({ mesh, glow, worldline: worldline.id, index, yearLabel: label(YEAR_LABEL[index] ?? "", "worldline-label"), hovered: false });
+      nodes.push({ mesh, glow, worldline: worldline.id, index, yearLabel: label(YEAR_LABEL[index] ?? "", "worldline-label"), hovered: false, dim: 1 });
     });
     nameLabels.push({ el: label(worldline.name, "worldline-label worldline-label-name"), at: curve.getPoint(1) });
   }
@@ -167,6 +173,18 @@ function pickNode(): Node | null {
 }
 
 function render(): void {
+  // 開場：三條線從「いま」往右伸出來，光點一個一個亮，字最後才出現
+  if (entranceStarted) {
+    const elapsed = performance.now() - entranceStarted;
+    bundle.scale.x = easeOut(Math.min(1, elapsed / 1700));
+    for (const node of nodes) node.glow.material.opacity = node.dim * THREE.MathUtils.clamp((elapsed - 350 - node.index * 230) / 450, 0, 1);
+    if (elapsed > 2400) {
+      entranceStarted = 0;
+      bundle.scale.x = 1;
+      labelLayer.value?.classList.remove("is-entering");
+      applyActive();
+    }
+  }
   const found = pickNode();
   for (const node of nodes) {
     node.hovered = node === found;
@@ -189,8 +207,8 @@ function render(): void {
       put(node.yearLabel, node.glow.position, dx, dy);
     }
     // 名字放在最後一個光點的左上方：放在右邊會被面板的邊切掉
-    // 中間那條線的名字放線下面：放上面會壓到自己的年份
-    for (const entry of nameLabels) put(entry.el, entry.at, -entry.el.offsetWidth + 14, entry.el.textContent === props.scenario.worldlines[1]?.name ? 26 : -40);
+    // 名字放在線的最前面（最後一個光點的右邊）：放上下面都會壓到自己的年份
+    for (const entry of nameLabels) put(entry.el, entry.at, 26, -13);
     if (nowLabel) put(nowLabel, ORIGIN, -14, 22);
   }
   frame = requestAnimationFrame(render);
@@ -204,7 +222,8 @@ function applyActive(): void {
   }
   for (const node of nodes) {
     const on = props.active === null || props.active === node.worldline;
-    node.glow.material.opacity = on ? 1 : 0.22;
+    node.dim = on ? 1 : 0.22;
+    node.glow.material.opacity = node.dim;
     node.yearLabel.style.opacity = on ? "1" : "0.25";
   }
   for (const entry of nameLabels) {
@@ -236,6 +255,14 @@ onMounted(() => {
   observer = new ResizeObserver(resize);
   observer.observe(host.value);
   applyActive();
+  // 系統設了「減少動態效果」就直接畫完，不播開場
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (calm) bundle.scale.x = 1;
+  else {
+    bundle.scale.x = 0.0001;
+    labelLayer.value?.classList.add("is-entering");
+    entranceStarted = performance.now();
+  }
   host.value.addEventListener("pointermove", setPointer);
   host.value.addEventListener("pointerdown", (event) => {
     downAt = { x: event.clientX, y: event.clientY };
@@ -293,8 +320,12 @@ onBeforeUnmount(() => {
   letter-spacing: 0.08em;
   color: var(--color-ink);
   text-shadow: 0 0 12px rgba(7, 7, 15, 0.95);
-  transition: opacity 240ms ease;
+  transition: opacity 500ms ease;
   will-change: transform;
+}
+/* 開場的那一段時間字先藏著：線伸完才浮出來 */
+.worldline-canvas-root .is-entering .worldline-label {
+  opacity: 0 !important;
 }
 .worldline-canvas-root .worldline-label-now {
   font-size: 0.82rem;
