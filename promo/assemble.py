@@ -86,7 +86,7 @@ VOICE = ["n1", "n2", "n3", "n4", "n5", "n6"]
 # 畫面的六幕：首頁、按下去、世界線到那一天、未來的自己在打字、第二句、停在最後一句。
 # 每一幕可能有好幾段，這裡記每一幕是第幾段開始。
 ACTS = [0, 1, 2, 7, 10, 11]
-voice_at = {name: starts[ACTS[i]] + 0.30 for i, name in enumerate(VOICE)}
+voice_at = {name: starts[ACTS[i]] + (0.55 if name == "n6" else 0.30) for i, name in enumerate(VOICE)}
 
 
 # ── 5. 字卡：字幕（一句一張）、開頭的字標、結尾卡 ───────────────────────────────
@@ -161,7 +161,7 @@ for index, name in enumerate(VOICE):
     mix_in += ["-i", str(WORK / "tts" / f"{name}.mp3")]
     mix.append(f"[{index}:a]aresample=48000,adelay={int(voice_at[name] * 1000)}|{int(voice_at[name] * 1000)}[a{index}]")
 mix.append("".join(f"[a{i}]" for i in range(len(VOICE))) + f"amix=inputs={len(VOICE)}:normalize=0,highpass=f=90,loudnorm=I=-17:TP=-1.5:LRA=7[voice]")
-mix.append(f"[{len(VOICE)}:a]aresample=48000,volume=0.40[bed]")
+mix.append(f"[{len(VOICE)}:a]aresample=48000,volume=0.34[bed]")
 # 旁白唸完以後音樂床要繼續：sidechain 的來源補滿到全長（不然會跟著旁白一起結束）
 mix.append("[voice]asplit=2[v_mix][v_trig]")
 mix.append("[v_trig]apad=whole_dur=%.3f[trigger]" % total)
