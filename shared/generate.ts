@@ -22,8 +22,12 @@ export async function generateScenario(
         const raw = await call(worldlineMessages(request, slot, index === 0), AbortSignal.timeout(timeoutMs), 2400, 0.9);
         const parsed = RawWorldlineSchema.safeParse(parse(raw));
         // 模型偶爾不照指定的編號：編號聽我們的，內容留著
-        return parsed.success && parsed.data.id === slot.id ? parsed.data : null;
-      } catch {
+        if (parsed.success && parsed.data.id === slot.id) return parsed.data;
+        // 只記哪裡不合（欄位跟原因），不記內容：要靠這個知道提示詞哪裡要收緊
+        console.warn("world line rejected", slot.id, parsed.success ? "wrong id" : parsed.error.issues.map((issue) => `${issue.path.join(".")}: ${issue.message}`).slice(0, 4));
+        return null;
+      } catch (error) {
+        console.warn("world line failed", slot.id, error instanceof Error ? error.name : "unknown");
         return null;
       }
     }),
