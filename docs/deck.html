@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>LifeGo — 選ばなかった人生を、AIで体験する。</title>
+<style>
+@page { size: 338.67mm 190.5mm; margin: 0 }
+/* 字型由 render.sh 下載並轉成靜態字型，放在 fonts/（不進 repo）；TrueType 才會以 FontFile2 嵌入 PDF */
+@font-face { font-family: "Noto Sans JP"; src: url("fonts/NotoSansJP-Regular.ttf"); font-weight: 400 }
+@font-face { font-family: "Noto Sans JP"; src: url("fonts/NotoSansJP-SemiBold.ttf"); font-weight: 600 }
+@font-face { font-family: "Noto Serif JP"; src: url("fonts/NotoSerifJP-SemiBold.ttf"); font-weight: 600 }
+* { box-sizing: border-box }
+html, body { margin: 0; padding: 0; background: #07070f }
+body { font-family: "Noto Sans JP", sans-serif; font-weight: 400; color: #eceef8; -webkit-font-smoothing: antialiased }
+.serif { font-family: "Noto Serif JP", "Noto Sans JP", serif; font-weight: 600 }
+
+/* 每一頁剛好一個投影片尺寸；最後一頁不換頁 */
+.slide {
+  position: relative; width: 338.67mm; height: 190.5mm; overflow: hidden; background: #07070f;
+  break-after: page; padding: 20mm 24mm;
+  background-image: radial-gradient(60% 80% at 80% 0%, rgba(70,80,170,.28), transparent 70%);
+}
+.slide:last-child { break-after: auto }
+
+/* 背景截圖 */
+.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; z-index: 0 }
+.shade { position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(7,7,15,.93) 0%, rgba(7,7,15,.72) 45%, rgba(7,7,15,.25) 100%) }
+.front { position: relative; z-index: 2; height: 100% }
+/* 標題頁的字壓在截圖上：加一圈底色同色的暈，跟畫面上的小字分開 */
+.front.ts .big, .front.ts .lead, .front.ts .logo { text-shadow: 0 0 10px #07070f, 0 0 22px #07070f, 0 0 40px #07070f }
+
+.eyebrow { font-size: 13pt; letter-spacing: .32em; color: #9fb0ff; font-weight: 600 }
+.foot { position: absolute; left: 24mm; right: 24mm; bottom: 9mm; display: flex; justify-content: space-between; font-size: 9.5pt; color: #6f7799; letter-spacing: .12em; z-index: 3 }
+
+.logo { font-size: 20pt; font-weight: 600; letter-spacing: .24em; color: #fff }
+.big { font-size: 62pt; font-weight: 600; line-height: 1.3; margin: 6mm 0 0; }
+.big em { font-style: normal; color: #9fb0ff }
+.lead { font-size: 17pt; line-height: 1.8; color: #d6daf0; max-width: 165mm; margin: 7mm 0 0 }
+.mid { font-size: 24pt; line-height: 1.75; color: #f2f3fa; max-width: 300mm; margin: 0 }
+.mid + .mid { margin-top: 7mm }
+.mid em { font-style: normal; color: #9fb0ff; font-weight: 600 }
+h1 { font-size: 36pt; font-weight: 600; line-height: 1.35; margin: 4mm 0 0; }
+.sub { font-size: 16pt; line-height: 1.8; color: #c2c7e2; margin: 5mm 0 0; }
+
+/* 流程四格 */
+.grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6mm; margin-top: 11mm; }
+.card { background: rgba(255,255,255,.045); border: 1px solid rgba(160,170,255,.22); border-radius: 4mm; overflow: hidden }
+.card img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top }
+/* 對話的截圖是直長形：置中裁 */
+.card .tx { padding: 4.5mm 5mm 5.5mm }
+.card .n { font-size: 10pt; color: #9fb0ff; letter-spacing: .2em; font-weight: 600 }
+.card .t { font-size: 17pt; font-weight: 600; margin: 1.5mm 0 2mm }
+.card p { margin: 0; font-size: 12.5pt; line-height: 1.65; color: #c2c7e2 }
+
+/* 圖文兩欄 */
+.two { display: grid; grid-template-columns: 1.25fr 1fr; gap: 12mm; align-items: center; height: 100% }
+.two .pic { border: 1px solid rgba(160,170,255,.3); border-radius: 4mm; overflow: hidden; background: #0b0b18 }
+.two .pic img { display: block; width: 100% }
+.blist { margin: 7mm 0 0; padding: 0; list-style: none }
+.blist li { font-size: 16pt; line-height: 1.6; padding: 3mm 0 3mm 9mm; position: relative; border-bottom: 1px solid rgba(160,170,255,.18) }
+.blist li::before { content: ""; position: absolute; left: 0; top: 50%; margin-top: -2mm; width: 4mm; height: 4mm; border-radius: 50%; background: #9fb0ff }
+.blist li b { font-weight: 600; color: #fff }
+
+/* 仕組み圖 */
+.diag { display: flex; align-items: stretch; gap: 0; margin-top: 12mm }
+.box { flex: 1; border: 1px solid rgba(160,170,255,.35); border-radius: 4mm; padding: 5mm 4mm; text-align: center; background: rgba(255,255,255,.04) }
+.box .k { font-size: 10.5pt; color: #9fb0ff; letter-spacing: .18em; font-weight: 600 }
+.box .t { font-size: 16pt; font-weight: 600; margin-top: 2mm; line-height: 1.4 }
+.box .d { font-size: 11pt; color: #c2c7e2; margin-top: 2mm; line-height: 1.55 }
+.box.hi { background: rgba(120,135,255,.16); border-color: #9fb0ff }
+.arrow { width: 12mm; display: flex; align-items: center; justify-content: center }
+.arrow i { display: block; width: 9mm; height: 2.4px; background: #9fb0ff; position: relative }
+.arrow i::after { content: ""; position: absolute; right: -1px; top: -3.2px; border: 4px solid transparent; border-left: 6px solid #9fb0ff }
+.par { display: flex; flex-direction: column; gap: 2.5mm; margin-top: 2.5mm }
+.par span { display: block; border: 1px dashed rgba(159,176,255,.6); border-radius: 2mm; padding: 1.5mm; font-size: 11pt; color: #d6daf0 }
+.fb { margin-top: 6mm; display: flex; align-items: center; gap: 5mm; font-size: 13pt; color: #c2c7e2 }
+.fb b { color: #ffb3b3; font-weight: 600 }
+.chips { margin-top: 6mm; display: flex; gap: 4mm; flex-wrap: wrap }
+.chips span { font-size: 11pt; border: 1px solid rgba(160,170,255,.35); border-radius: 99px; padding: 1.5mm 5mm; color: #d6daf0 }
+
+/* 表格 */
+table { width: 100%; border-collapse: collapse; margin-top: 12mm }
+th, td { text-align: left; vertical-align: top; padding: 8mm 5mm; border-bottom: 1px solid rgba(160,170,255,.2) }
+th { font-size: 11.5pt; color: #6f7799; font-weight: 600; letter-spacing: .14em; width: 30mm }
+td.k { font-size: 16.5pt; font-weight: 600; width: 58mm; color: #fff; white-space: nowrap }
+td.a { font-size: 14.5pt; line-height: 1.6; color: #d6daf0 }
+
+/* 數字 */
+.nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm; margin-top: 8mm }
+.num { border: 1px solid rgba(160,170,255,.3); border-radius: 4mm; padding: 6mm 5mm; text-align: center }
+.num .v { font-size: 34pt; font-weight: 600; color: #9fb0ff; line-height: 1.25 }
+.num .k { font-size: 12.5pt; color: #c2c7e2; margin-top: 2mm }
+.links { display: flex; align-items: center; gap: 8mm; margin-top: 8mm }
+.links .ls b { display: block; font-size: 10.5pt; color: #9fb0ff; letter-spacing: .18em; font-weight: 600 }
+.links .ls span { font-size: 15pt; color: #fff }
+.links img { width: 30mm; height: 30mm; image-rendering: pixelated; margin-left: auto }
+.small { font-size: 12.5pt; color: #c2c7e2; margin-top: 5mm }
+.warn { color: #ffb3b3 }
+
+/* 滿版截圖上的說明：實底小卡，不跟畫面上的字疊在一起 */
+.cap { position: absolute; left: 24mm; bottom: 22mm; background: #07070f; border: 1px solid rgba(160,170,255,.35); border-radius: 4mm; padding: 6mm 8mm 7mm }
+.cap .mid { font-size: 22pt }
+.cap .sub { font-size: 14pt; margin: 0 }
+/* 第 6 頁：標題與三個重點在上，截圖在下 */
+.vhead { display: grid; grid-template-columns: 1fr 2fr; gap: 8mm; align-items: center }
+.vhead h1 { font-size: 31pt; white-space: nowrap }
+.blist.h { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; margin: 0 }
+.blist.h li { border-bottom: none; padding: 0 0 0 6.5mm; font-size: 13pt; line-height: 1.55; text-wrap: balance }
+.blist.h li::before { margin-top: -1.6mm; width: 3.2mm; height: 3.2mm }
+.pic.w { width: 186mm; margin: 6mm auto 0; border: 1px solid rgba(160,170,255,.3); border-radius: 4mm; overflow: hidden; background: #0b0b18 }
+.pic.w img { display: block; width: 100% }
+.end { display: flex; flex-direction: column; justify-content: center; height: 100% }
+.end .big { font-size: 66pt; line-height: 1.4; margin-top: 8mm }
+</style>
+</head>
+<body>
+
+<!-- 1 標題 -->
+<section class="slide">
+  <img class="bg" src="shots/worldlines.jpg" alt="" style="object-position:center bottom">
+  <div class="shade" style="background:linear-gradient(90deg, rgba(7,7,15,.97) 0%, rgba(7,7,15,.9) 52%, rgba(7,7,15,.55) 100%)"></div>
+  <div class="front ts">
+    <div class="logo">LifeGo</div>
+    <div class="big serif">選ばなかった人生を、<br><em>AIで体験する。</em></div>
+    <p class="lead">今悩んでいる決断から、3つの世界線をAIがその場で描き、<br>その未来の自分と話せるサービス。</p>
+  </div>
+  <div class="foot"><span>第3回 AI HACK 2026</span><span>1 / 10</span></div>
+</section>
+
+<!-- 2 課題 -->
+<section class="slide">
+  <div class="front">
+    <div style="height:26mm"></div>
+    <div class="eyebrow">課題</div>
+    <p class="mid" style="margin-top:8mm">転職、起業、海外移住。<br>人生には、<em>簡単にはやり直せない決断</em>がある。</p>
+    <p class="mid">選ぶ前に体験できない。だから想像はいつも、<em>今の生活の延長</em>になる。</p>
+    <p class="mid serif">「選ばなかった人生の重さ」は、選んでからしかわからない。</p>
+  </div>
+  <div class="foot"><span>LifeGo</span><span>2 / 10</span></div>
+</section>
+
+<!-- 3 体験の流れ -->
+<section class="slide">
+  <div class="front">
+    <div class="eyebrow">体験の流れ</div>
+    <h1 class="serif">決断を伝えてから、未来の自分と話すまで。</h1>
+    <div class="grid4">
+      <div class="card"><img src="shots/home-form.jpg"><div class="tx"><div class="n">STEP 1</div><div class="t">決断を選ぶ</div><p>年齢・仕事・大事にしていることを伝える。</p></div></div>
+      <div class="card"><img src="shots/worldlines.jpg"><div class="tx"><div class="n">STEP 2</div><div class="t">世界線がひらく</div><p>約20秒で、3つの世界線。</p></div></div>
+      <div class="card"><img src="shots/scene.jpg"><div class="tx"><div class="n">STEP 3</div><div class="t">その日を読む</div><p>光の点を押すと、その年の「ある一日」。</p></div></div>
+      <div class="card"><img src="shots/talk-tight.jpg"><div class="tx"><div class="n">STEP 4</div><div class="t">未来の自分と話す</div><p>選んだ世界線の本人と話す。</p></div></div>
+    </div>
+  </div>
+  <div class="foot"><span>LifeGo</span><span>3 / 10</span></div>
+</section>
+
+<!-- 4 世界線 -->
+<section class="slide" style="padding:0">
+  <img class="bg" src="shots/worldlines.jpg" alt="">
+  <div class="shade" style="background:linear-gradient(0deg, rgba(7,7,15,.9) 0%, rgba(7,7,15,.5) 22%, rgba(7,7,15,0) 45%)"></div>
+  <div class="front">
+    <div class="cap">
+      <div class="eyebrow">世界線</div>
+      <p class="mid serif" style="margin-top:2mm">約20秒で、<em>3つの世界線</em>が目の前にひらく。</p>
+      <p class="sub" style="margin-top:3mm">「飛び込む」「今の場所で深める」「もう一つの道」。1本に寄せない。</p>
+    </div>
+  </div>
+  <div class="foot"><span>LifeGo</span><span>4 / 10</span></div>
+</section>
+
+<!-- 5 その日を読む -->
+<section class="slide">
+  <div class="front"><div class="two" style="grid-template-columns:1fr 1.15fr">
+    <div class="pic" style="justify-self:center;width:150mm"><img src="shots/scene.jpg"></div>
+    <div>
+      <div class="eyebrow">その日を読む</div>
+      <h1 class="serif">光の点には、<br>その年のある一日。</h1>
+      <ul class="blist">
+        <li><b>その時の気持ち</b> — 何を感じたか</li>
+        <li><b>その代償</b> — 得たものの裏側</li>
+      </ul>
+    </div>
+  </div></div>
+  <div class="foot"><span>LifeGo</span><span>5 / 10</span></div>
+</section>
+
+<!-- 6 未来の自分 -->
+<section class="slide">
+  <div class="front">
+    <div class="vhead">
+      <div>
+        <div class="eyebrow">未来の自分</div>
+        <h1 class="serif" style="margin-top:2mm">正解は、教えない。</h1>
+      </div>
+      <ul class="blist h">
+        <li><b>肯定も否定もしない</b></li>
+        <li>良かったことと、つらかったことの<b>両方</b>を話す</li>
+        <li>選んだ世界線の <b>5・10・20年後</b> の本人と話す</li>
+      </ul>
+    </div>
+    <div class="pic w"><img src="shots/talk-wide.jpg"></div>
+  </div>
+  <div class="foot"><span>LifeGo</span><span>6 / 10</span></div>
+</section>
+
+<!-- 7 仕組み -->
+<section class="slide">
+  <div class="front">
+    <div class="eyebrow">仕組み</div>
+    <h1 class="serif">3本を同時に頼んで、検証してから画面に出す。</h1>
+    <div class="diag">
+      <div class="box"><div class="k">USER</div><div class="t">あなた</div><div class="d">決断・年齢・仕事・大事なこと</div></div>
+      <div class="arrow"><i></i></div>
+      <div class="box"><div class="k">WORKER</div><div class="t">Cloudflare Workers</div><div class="d">3本を同時に頼む</div></div>
+      <div class="arrow"><i></i></div>
+      <div class="box hi"><div class="k">GLM-4.6（Z.AI）</div><div class="par"><span>世界線 1</span><span>世界線 2</span><span>世界線 3</span></div></div>
+      <div class="arrow"><i></i></div>
+      <div class="box"><div class="k">VALIDATE</div><div class="t">検証</div><div class="d">スキーマで検証</div></div>
+      <div class="arrow"><i></i></div>
+      <div class="box"><div class="k">SCREEN</div><div class="t">画面</div><div class="d">世界線・場面・対話</div></div>
+    </div>
+    <div class="fb"><b>検証が通らなければ</b> → その世界線は使わず、あらかじめ用意した世界線に切り替える。体験が途中で止まらないようにするため。</div>
+    <div class="chips"><span>1回で3本書かせると1分近くかかる</span><span>未来の自分は人物設定と場面の事実を文脈に話す</span><span>Vue 3 + Three.js</span><span>モデルは差し替えられる</span></div>
+  </div>
+  <div class="foot"><span>LifeGo</span><span>7 / 10</span></div>
+</section>
+
+<!-- 8 審査基準 -->
+<section class="slide">
+  <div class="front">
+    <div class="eyebrow">審査基準への答え</div>
+    <table>
+      <tr><td class="k">アイデア・独創性</td><td class="a">未来を「予測」して見せるサービスは多い。LifeGoは未来を「体験」させて、決断は人に返す。</td></tr>
+      <tr><td class="k">AI活用度</td><td class="a">GLM-4.6 が3本の世界線を同時に書く。出力はスキーマで検証し、合わなければ用意した世界線に切り替える。</td></tr>
+      <tr><td class="k">ユーザー価値</td><td class="a">決断の「想像」を「体験」に変える。進路相談、キャリア支援、教育でも使える形。</td></tr>
+      <tr><td class="k">実現性</td><td class="a">いま動いている。Cloudflare Workers + Vue 3 + Three.js。モデルは差し替えられる。</td></tr>
+    </table>
+  </div>
+  <div class="foot"><span>LifeGo</span><span>8 / 10</span></div>
+</section>
+
+<!-- 9 数字 -->
+<section class="slide">
+  <div class="front">
+    <div class="eyebrow">数字</div>
+    <div class="nums">
+      <div class="num"><div class="v serif">約20秒</div><div class="k">世界線がひらくまで（3本同時生成）</div></div>
+      <div class="num"><div class="v serif">3本・15場面</div><div class="k">1本につき5つ（1・3・5・10・20年後）</div></div>
+      <div class="num"><div class="v serif">5・10・20年後</div><div class="k">話せる未来の自分</div></div>
+    </div>
+    <p class="small">モデル: GLM-4.6（Z.AI）　<span class="warn">これはAIが生成したフィクションです。未来の予言ではありません。</span></p>
+    <div class="links">
+      <div class="ls"><b>デモ</b><span>https://lifego.calpa.workers.dev</span></div>
+      <div class="ls"><b>ソース</b><span>https://github.com/calpa/lifego</span></div>
+      <img src="shots/qr.png" alt="QR">
+    </div>
+  </div>
+  <div class="foot"><span>LifeGo</span><span>9 / 10</span></div>
+</section>
+
+<!-- 10 結尾 -->
+<section class="slide">
+  <div class="front"><div class="end">
+    <div class="logo">LifeGo</div>
+    <div class="big serif" style="white-space:nowrap;font-size:66pt">選ばなかった人生を、<br><em>AIで体験する。</em></div>
+    <p class="lead">やり直せない人生を、先に体験する。</p>
+  </div></div>
+  <div class="foot"><span>第3回 AI HACK 2026</span><span>10 / 10</span></div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>LifeGo サービス説明資料</title>
+<style>
+@page { size: A4; margin: 0 }
+/* 字型由 render.sh 下載並轉成靜態字型，放在 fonts/（不進 repo）；TrueType 才會以 FontFile2 嵌入 PDF */
+@font-face { font-family: "Noto Sans JP"; src: url("fonts/NotoSansJP-Regular.ttf"); font-weight: 400 }
+@font-face { font-family: "Noto Sans JP"; src: url("fonts/NotoSansJP-SemiBold.ttf"); font-weight: 600 }
+@font-face { font-family: "Noto Serif JP"; src: url("fonts/NotoSerifJP-SemiBold.ttf"); font-weight: 600 }
+* { box-sizing: border-box }
+html, body { margin: 0; padding: 0 }
+body {
+  width: 210mm; height: 297mm; overflow: hidden; background: #fff; color: #12121c;
+  font-family: "Noto Sans JP", sans-serif; font-weight: 400;
+  font-size: 8.6pt; line-height: 1.65; -webkit-font-smoothing: antialiased;
+}
+.serif { font-family: "Noto Serif JP", "Noto Sans JP", serif; font-weight: 600 }
+.wrap { padding: 0 12mm }
+
+/* 標題帶 */
+.band { background: #07070f; color: #fff; padding: 9mm 12mm 8mm; }
+.brand { display: flex; align-items: baseline; justify-content: space-between; }
+.brand .logo { font-size: 26pt; font-weight: 600; letter-spacing: .22em; color: #fff; }
+.brand .sub { font-size: 8pt; color: #9aa3c7; letter-spacing: .12em; }
+.catch { font-size: 21pt; font-weight: 600; line-height: 1.35; margin: 4mm 0 2.5mm; }
+.catch em { font-style: normal; color: #9fb0ff; }
+.one { font-size: 9.4pt; line-height: 1.8; color: #d6daf0; margin: 0; max-width: 170mm; }
+
+/* 截圖 */
+.shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin-top: 6mm; }
+.shot figure { margin: 0; }
+.shot .frame { border: 1px solid #d9dce8; border-radius: 6px; overflow: hidden; background: #07070f; aspect-ratio: 16 / 10; }
+.shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.shot figcaption { font-size: 8pt; color: #444a63; margin-top: 1.4mm; }
+.shot figcaption b { font-weight: 600; color: #12121c; margin-right: .5em; }
+
+/* 區塊標題 */
+h2 { font-size: 12.5pt; font-weight: 600; line-height: 1.3; margin: 7mm 0 3mm; padding-left: 3mm; border-left: 3.5px solid #5a6cf0; color: #0b0b18; }
+
+/* 體驗流程 */
+.flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3.5mm; }
+.step { background: #f4f5fa; border-radius: 6px; padding: 3mm 3.2mm; }
+.step .n { font-size: 7.4pt; color: #5a6cf0; font-weight: 600; letter-spacing: .1em; }
+.step .t { font-size: 10pt; font-weight: 600; margin: .6mm 0 1mm; }
+.step p { margin: 0; font-size: 7.8pt; line-height: 1.6; color: #33384f; }
+
+/* 堅持 */
+.kd { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5mm 5mm; }
+.kd div { padding-left: 3mm; border-left: 2px solid #c9cdf0; }
+.kd b { display: block; font-size: 9.6pt; font-weight: 600; margin-bottom: .8mm; }
+.kd b span { font-size: 7.6pt; font-weight: 300; color: #5a6cf0; margin-left: .6em; letter-spacing: .04em; }
+.kd p { margin: 0; font-size: 8.2pt; line-height: 1.62; color: #2a2f47; }
+
+/* 數字 */
+.nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3.5mm; }
+.num { border: 1px solid #d9dce8; border-radius: 6px; padding: 3mm; text-align: center; }
+.num .v { font-size: 20pt; font-weight: 600; color: #2a3bd6; line-height: 1.2; }
+.num .k { font-size: 8pt; color: #444a63; margin-top: .8mm; }
+
+.note { margin-top: 4mm; font-size: 8.4pt; color: #33384f; }
+.note p { margin: 0; }
+.note b { font-weight: 600; }
+.warn { margin-top: 1.5mm; color: #8a2d2d; }
+
+/* 頁尾 */
+.foot { position: absolute; left: 12mm; right: 12mm; bottom: 8mm; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid #d9dce8; padding-top: 4mm; }
+.links { display: flex; gap: 8mm; }
+.links div b { display: block; font-size: 7.4pt; color: #5a6cf0; font-weight: 600; letter-spacing: .1em; }
+.links div span { font-size: 9.4pt; color: #12121c; }
+.qr { width: 20mm; height: 20mm; image-rendering: pixelated; }
+</style>
+</head>
+<body>
+  <header class="band">
+    <div class="brand"><div class="logo">LifeGo</div><div class="sub">第3回 AI HACK 2026</div></div>
+    <div class="catch serif">選ばなかった人生を、<em>AIで体験する。</em></div>
+    <p class="one">今悩んでいる決断から、3つの世界線をAIがその場で描き、その未来の自分と話せるサービス。</p>
+  </header>
+
+  <main class="wrap">
+    <div class="shots">
+      <figure class="shot"><div class="frame"><img src="shots/home-form.jpg"></div><figcaption><b>1</b>決断を伝える</figcaption></figure>
+      <figure class="shot"><div class="frame"><img src="shots/worldlines.jpg"></div><figcaption><b>2</b>3つの世界線がひらく</figcaption></figure>
+      <figure class="shot"><div class="frame"><img src="shots/talk-tight.jpg"></div><figcaption><b>3</b>未来の自分と話す</figcaption></figure>
+    </div>
+
+    <h2>体験の流れ</h2>
+    <div class="flow">
+      <div class="step"><div class="n">STEP 1</div><div class="t">決断を選ぶ</div><p>転職・起業・海外移住、または自分で書く。年齢・仕事・大事にしていることを伝える。</p></div>
+      <div class="step"><div class="n">STEP 2</div><div class="t">世界線がひらく</div><p>約20秒で3つの世界線。それぞれに 1・3・5・10・20年後 の光の点。</p></div>
+      <div class="step"><div class="n">STEP 3</div><div class="t">その日を読む</div><p>光の点を押すと、その年の「ある一日」。気持ちと、その代償も一緒に。</p></div>
+      <div class="step"><div class="n">STEP 4</div><div class="t">未来の自分と話す</div><p>選んだ世界線の 5・10・20年後 の本人と話す。声に出して話してくれる。</p></div>
+    </div>
+
+    <h2>このサービスのこだわり</h2>
+    <div class="kd">
+      <div><b>未来を「体験」させ、決断は人に返す<span>アイデア・独創性</span></b><p>「予測」して見せるサービスは多い。LifeGoは「体験」させる。3本の世界線は「飛び込む」「今の場所で深める」「もう一つの道」で、1本に寄せない。</p></div>
+      <div><b>3本を同時に、検証してから出す<span>AI活用度</span></b><p>世界線は GLM-4.6（Z.AI）が書く。3本を同時に3リクエストで頼み、出力はスキーマで検証。1本でも合わなければ、あらかじめ用意した世界線に切り替える。</p></div>
+      <div><b>決断の「想像」を「体験」に変える<span>ユーザー価値</span></b><p>選ぶ前に体験できない決断を、先に体験できる。進路相談、キャリア支援、教育でも使える形。</p></div>
+      <div><b>いま動いている<span>実現性</span></b><p>Cloudflare Workers + Vue 3 + Three.js。モデルは差し替えられる。未来の自分は、世界線の人物設定と場面の事実を文脈に持って話す。</p></div>
+    </div>
+
+    <h2>数字</h2>
+    <div class="nums">
+      <div class="num"><div class="v serif">約20秒</div><div class="k">世界線がひらくまで</div></div>
+      <div class="num"><div class="v serif">3本・15場面</div><div class="k">1本につき5つ（1・3・5・10・20年後）</div></div>
+      <div class="num"><div class="v serif">5・10・20年後</div><div class="k">話せる未来の自分</div></div>
+    </div>
+
+    <div class="note">
+      <p>モデル: <b>GLM-4.6（Z.AI）</b></p>
+      <p class="warn">これはAIが生成したフィクションです。未来の予言ではありません。</p>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="links">
+      <div><b>デモ</b><span>https://lifego.calpa.workers.dev</span></div>
+      <div><b>ソース</b><span>https://github.com/calpa/lifego</span></div>
+    </div>
+    <img class="qr" src="shots/qr.png" alt="QR">
+  </footer>
+</body>
+</html>
