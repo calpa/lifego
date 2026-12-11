@@ -15,6 +15,19 @@ LifeGoは、いま悩んでいるその決断から、3つの未来の世界線�
 
 自分で決断を書いて世界線をひらくこともできます（起業・転職・海外移住の3つは、あらかじめ用意した世界線にもすぐ入れます）。
 
+## 画面
+
+| 決断を伝える | 3つの世界線がひらく | 未来の自分と話す |
+|---|---|---|
+| ![ホーム画面](docs/shots/home-form.jpg) | ![世界線](docs/shots/worldlines.jpg) | ![未来の自分との対話](docs/shots/talk-wide.jpg) |
+
+## 資料
+
+- プロモーション動画（57秒）: [`docs/lifego-promo.mp4`](docs/lifego-promo.mp4)
+- A4のサービス説明資料: [`docs/a4.pdf`](docs/a4.pdf)
+- プレゼン資料（10枚）: [`docs/deck.pdf`](docs/deck.pdf)
+- 資料の言葉は [`docs/copy-ja.md`](docs/copy-ja.md) から揃えています。PDFは `docs/render.sh` で作り直せます。
+
 ## 仕組み
 
 - フロントは Vue 3 + Three.js。世界線は1本のベジェ曲線として描き、場面は曲線上の光の点です。
