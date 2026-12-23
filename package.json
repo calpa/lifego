@@ -11,7 +11,7 @@
     "seed": "VITEST=1 vite-node scripts/seed.ts"
   },
   "dependencies": {
-    "hono": "^4.10.0",
+    "hono": "^4.13.26",
     "three": "^0.182.0",
     "vue": "^3.5.46",
     "vue-router": "^4.6.4",
